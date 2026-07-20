@@ -1,0 +1,55 @@
+@page "/"
+@using TestZiur.Models
+@using TestZiur.Services
+@using TestZiur.Services.Interfaces
+@inject IDocumentoService DocumentoService
+
+<PageTitle>Documentos</PageTitle>
+
+<h1>Documentos</h1>
+
+@if (_isLoading)
+{
+    <div class="d-flex align-items-center gap-2">
+        <div class="spinner-border spinner-border-sm text-primary" role="status" aria-hidden="true"></div>
+        <span>Cargando información...</span>
+    </div>
+}
+else if (_errorMessage is not null)
+{
+    <div class="alert alert-danger" role="alert">
+        @_errorMessage
+    </div>
+}
+else if (_documentos.Count == 0)
+{
+    <div class="alert alert-info" role="alert">
+        No existen registros.
+    </div>
+}
+else
+{
+    <DocumentosTable Documentos="_documentos" />
+}
+
+@code {
+    private List<Documento> _documentos = [];
+    private bool _isLoading = true;
+    private string? _errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _documentos = await DocumentoService.GetDocumentosAsync();
+        }
+        catch (DocumentoServiceException ex)
+        {
+            _errorMessage = ex.Message;
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+}

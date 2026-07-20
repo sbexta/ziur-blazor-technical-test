@@ -1,0 +1,30 @@
+@using TestZiur.Models
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Descripción</th>
+                <th scope="col">Activa</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var documento in DocumentosOrdenados)
+            {
+                <tr>
+                    <td>@documento.Codigo</td>
+                    <td>@documento.Descripcion</td>
+                    <td>@(documento.VActiva ? "Sí" : "No")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public List<Documento> Documentos { get; set; } = [];
+
+    private IEnumerable<Documento> DocumentosOrdenados => Documentos.OrderBy(d => d.Codigo);
+}
